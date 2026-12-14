@@ -18,8 +18,8 @@ aruco:
     0: 0.048
     1: 0.038
   markers:                           # marker id : TF frame name (must be unique)
-    0: tagged_box
-    1: tagged_book
+    0: tagged_air_purifier_box
+    1: tagged_camera_box
 
 keypoint_model:
   enabled: false                     # set true once you have a trained model (Lab 1)
