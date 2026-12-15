@@ -12,7 +12,7 @@ The estimated object poses are published through ROS2 TF frames and visualised i
 ## 2. Group Members
 
 - Zuhayra Koheeallee
-- Ayush
+- Ayush Joyram
 
 ## 3. Selected Objects
 
