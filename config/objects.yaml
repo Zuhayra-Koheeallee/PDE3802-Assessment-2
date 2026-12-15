@@ -21,7 +21,7 @@ aruco:
     1: tagged_camera_box
 
 keypoint_model:
-  enabled: false
+  enabled: true
   path: /root/ros2_ws/src/pde3802_pose/models/best_ncnn_model
   imgsz: 416
   conf: 0.5

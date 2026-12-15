@@ -30,7 +30,10 @@ def generate_launch_description():
                         '--roll', '-1.5708', '--pitch', '0', '--yaw', '-1.5708']),
 
         Node(package='pde3802_pose', executable='object_pose_node', output='screen',
-             parameters=[{'config_file': config}]),
+             parameters=[
+                {'config_file': config},
+                {'image_scale': 0.25}
+            ]),
 
         Node(package='rviz2', executable='rviz2', arguments=rviz_args,
              condition=IfCondition(rviz)),
