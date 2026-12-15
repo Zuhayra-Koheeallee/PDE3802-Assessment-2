@@ -148,15 +148,28 @@ class ObjectPoseNode(Node):
 
         for name, i in best.items():
             obj = self.kp_objects[name]
-            for (u, v) in xy[i]:
+            for keypoint_index, (u, v) in enumerate(xy[i]):
                 cv2.circle(frame, (int(u), int(v)), 4, (0, 255, 255), -1)
+
+                cv2.putText(
+                    frame,
+                    str(keypoint_index),
+                    (int(u) + 5, int(v) - 5),
+                    cv2.FONT_HERSHEY_SIMPLEX,
+                    0.7,
+                    (0, 255, 255),
+                    2
+                )
             res = pu.solve_keypoint_pose(obj['points'], xy[i], None if kc is None else kc[i],
                                          self.K, self.dist, min_conf=self.kpt_min_conf)
             if res is None:
                 continue
             rvec, tvec, err, n_used = res
-            if err > self.max_reproj:   # pose does not explain the keypoints: reject it
-                continue
+            if err > self.max_reproj:
+                self.get_logger().warn(
+                    f'{name}: Pose rejected, reprojection error = {err:.1f}px'
+                )
+                continue  # pose does not explain the keypoints: reject it
             found.append((obj['frame'], rvec, tvec, err))
         return found
 
